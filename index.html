@@ -1,9 +1,98 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Goodsprout</title>
-<style>:root{--bg:#F7F3EC;--text:#1F3B2A;--muted:#4E6B57}@media (prefers-color-scheme:dark){:root{--bg:#14201A;--text:#E8F0EA;--muted:#A9BFB0}}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goodsprout: grow a little good every day</title>
+<meta name="description" content="A free, private one-minute daily ritual: notice something good, be kind to yourself, and do one green thing. Watch your garden grow. No ads, no account.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Goodsprout: grow a little good every day">
+<meta property="og:description" content="A free, private one-minute daily ritual for gratitude, self-kindness and one green action. No ads, no account.">
+<!-- Link previews need a full URL: change this if the site moves. -->
+<meta property="og:image" content="https://kisstudios.net/goodsprout/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Goodsprout logo next to a drawn garden with a potted plant, a bike, a veggie patch and a pond.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F3EC;--surface:#FFFFFF;--soft:#E3EFDF;--text:#2E2A24;--muted:#6E665B;--leaf:#2B7339;--on-leaf:#FFFFFF;--border:#E2DACB}
+@media (prefers-color-scheme:dark){:root{--bg:#171A16;--surface:#22261F;--soft:#26362A;--text:#F1EDE4;--muted:#ABA393;--leaf:#7BC47F;--on-leaf:#10200F;--border:#353A31}}
+*{box-sizing:border-box}
+img{height:auto}
 body{margin:0;background:var(--bg);color:var(--text);font:18px/1.6 -apple-system,"Segoe UI",Roboto,Inter,sans-serif}
-main{max-width:640px;margin:0 auto;padding:64px 16px;text-align:center}h1{font-size:44px;margin:16px 0 8px}p{color:var(--muted)}a{color:inherit}img{width:120px;border-radius:28px}</style></head>
-<body><main><img src="icon.png" alt="Goodsprout app icon"><h1>Goodsprout</h1>
-<p>A 60-second daily ritual: notice something good, be kind to yourself, do one green thing.</p>
-<p>Coming soon to Google Play.</p><p><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of service</a></p></main></body></html>
+a{color:var(--leaf)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;align-items:center;gap:10px;padding-top:20px;padding-bottom:20px}
+header img{width:40px;height:40px!important;border-radius:10px}
+header span{font-family:Fraunces,Georgia,serif;font-size:24px}
+.hero{display:grid;gap:40px;align-items:center;padding:32px 0 56px}
+.hero h1{font-size:clamp(40px,7vw,60px)}
+.hero p{color:var(--muted);font-size:20px;margin:16px 0 28px;max-width:34em}
+.hero img{width:100%;border-radius:20px;box-shadow:0 12px 36px rgba(46,42,36,.16);display:block}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:999px;background:var(--leaf);color:var(--on-leaf);font-weight:700;text-decoration:none}
+.note{display:block;margin-top:12px;font-size:15px;color:var(--muted)}
+section{padding:48px 0}
+section>h2{font-size:clamp(30px,5vw,40px);text-align:center;margin-bottom:12px}
+section>p.lead{color:var(--muted);text-align:center;max-width:36em;margin:0 auto 36px}
+.steps{display:grid;gap:24px}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px;text-align:center}
+.step img{width:100%;max-width:270px;border-radius:16px;border:1px solid var(--border);display:block;margin:0 auto 16px}
+.step h3{font-size:24px;margin-bottom:6px}
+.step p{margin:0;color:var(--muted)}
+.promise{background:var(--soft);border-radius:24px;padding:32px 20px;text-align:center}
+.promise ul{list-style:none;padding:0;margin:20px auto 0;display:grid;gap:12px;max-width:640px;text-align:left}
+.promise li{padding-left:32px;position:relative}
+.promise li::before{content:"";position:absolute;left:4px;top:.45em;width:14px;height:14px;border-radius:50%;background:var(--leaf)}
+footer{padding:40px 0 56px;text-align:center;color:var(--muted);font-size:16px}
+footer a{color:inherit}
+@media (min-width:800px){.hero{grid-template-columns:1fr 1.1fr}.steps{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:560px) and (max-width:799px){.steps{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="icon.png" alt=""><span>Goodsprout</span></div></header>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Grow a little good every day</h1>
+      <p>A one-minute daily ritual: notice something you're grateful for, be kind to yourself, and do one small green thing. Your garden grows every day you show up.</p>
+      <!-- At launch: change the button text to "Get it on Google Play" and remove the note. -->
+      <a class="btn" href="https://play.google.com/store/apps/details?id=app.goodsprout">Coming soon to Google Play</a>
+      <span class="note">Free for Android. Launching February 2027.</span>
+    </div>
+    <img src="img/garden.png" width="1100" height="661" alt="A drawn garden: a potted plant in bloom, a tree, a bike, a veggie patch, a compost bin, wildflowers, a pond, a bee and a butterfly.">
+  </div>
+
+  <section>
+    <h2>How it works</h2>
+    <p class="lead">Three short questions, then one piece of real good news for the planet. Skip anything you like.</p>
+    <div class="steps">
+      <div class="step"><img src="img/01-today.png" width="540" height="960" loading="lazy" alt="The Today screen with a growing garden and a note from the guide."><h3>Notice the good</h3><p>Write one thing you're grateful for and one kind line to yourself.</p></div>
+      <div class="step"><img src="img/03-green.png" width="540" height="960" loading="lazy" alt="Choosing a green action, like taking transit, with about 1.3 kg of CO2 saved."><h3>Do one green thing</h3><p>Small actions with honest numbers, and a source for every figure.</p></div>
+      <div class="step"><img src="img/06-today-still.png" width="540" height="960" loading="lazy" alt="The Still look: the same garden drawn in calm ink lines."><h3>Pick your look</h3><p>Bloom is colourful and lively. Still is quiet paper and ink.</p></div>
+      <div class="step"><img src="img/07-journal.png" width="540" height="960" loading="lazy" alt="The journal, with a gratitude jar and past entries."><h3>Keep your journal</h3><p>Look back on the good, and pull a leaf from the gratitude jar on a hard day.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="promise">
+      <h2>Free for everyone, for good</h2>
+      <ul>
+        <li>No ads, no subscription and nothing locked.</li>
+        <li>No account. Your journal is encrypted and stays on your phone.</li>
+        <li>We never sell your data.</li>
+        <li>It counts the days you show up, not a streak, so a missed day never shrinks your garden.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <p>Goodsprout supports wellbeing. It is not medical care. If you are in crisis, call or text 988 (Canada and US) or call 911.</p>
+  <p><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of service</a></p>
+</footer>
+</body>
+</html>
